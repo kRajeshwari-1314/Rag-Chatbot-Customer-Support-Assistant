@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG-Based Customer Support Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <div>
+                    <h3>RAG Assist</h3>
+                    <small>Customer Support AI</small>
+                </div>
+            </div>
+            <nav>
+                <div class="nav-section">
+                    <p class="section-title">KNOWLEDGE BASE</p>
+                    <ul id="documentList" class="doc-list">
+                        <!-- Populated by JS -->
+                        <li class="doc-item">Loading Documents...</li>
+                    </ul>
+                </div>
+                <div class="nav-section">
+                    <p class="section-title">QUERY SYSTEM</p>
+                    <a href="#" class="nav-item active">💬 Ask Assistant</a>
+                </div>
+                <div class="nav-section">
+                    <p class="section-title">UPLOAD DOCUMENTS</p>
+                    <div class="upload-zone" id="dropZone" onclick="document.getElementById('pdfInput').click()">
+                        + Click to Upload PDF
+                    </div>
+                    <input type="file" id="pdfInput" accept=".pdf" style="display: none;">
+                    <div class="loader-text" id="uploadLoader">Processing & Embedding...</div>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <h4>Admin User</h4>
+                        <small>admin@ragassist.ai</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="header-titles">
+                    <h2>RAG-Based Customer Support Assistant</h2>
+                    <p>Powered by LangGraph, ChromaDB & LLM</p>
+                </div>
+                <div class="header-actions">
+                    <div class="status-badge"><span class="dot"></span> System Status <span class="text-green" style="color: #10b981;">Online</span></div>
+                    <div class="avatar" style="background:#a855f7;">AD</div>
+                </div>
+            </header>
+
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="icon blue">📄</div>
+                    <div class="metric-info">
+                        <p>Total Documents</p>
+                        <h3 id="stat-docs">0</h3>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="icon green">📦</div>
+                    <div class="metric-info">
+                        <p>Total Chunks</p>
+                        <h3 id="stat-chunks">0</h3>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="icon purple">🔗</div>
+                    <div class="metric-info">
+                        <p>Total Embeddings</p>
+                        <h3 id="stat-embeddings">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <!-- Chat Panel -->
+                <div class="panel chat-panel">
+                    <div class="panel-header">
+                        <div class="header-left">
+                            <div class="panel-icon">🤖</div>
+                            <div>
+                                <h3>Ask Assistant</h3>
+                                <p>Get answers strictly from your knowledge base</p>
+                            </div>
+                        </div>
+                        <button class="clear-btn" id="clearBtn">Clear Chat</button>
+                    </div>
+                    <div class="chat-messages" id="messagesContainer">
+                        <div class="message-wrapper system">
+                            <div class="avatar-small">🤖</div>
+                            <div class="message">Hello! I am your RAG AI Assistant. Upload documents to the knowledge base to get started, or ask a question if your data is already embedded!</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="queryInput" placeholder="Type your question here...">
+                        <button id="sendBtn">➤</button>
+                    </div>
+                    <small class="disclaimer">AI-generated answers. Please verify important information.</small>
+                </div>
+
+                <!-- Right Panel: Workflow -->
+                <div class="panel workflow-panel">
+                    <h3>System Workflow (LangGraph)</h3>
+                    <div class="workflow-diagram">
+                        <div class="node" id="node-input">Input Node<br><small>User Query</small></div>
+                        <div class="arrow">↓</div>
+                        <div class="node" id="node-process">Processing Node<br><small>Retrieval + Llama3</small></div>
+                        <div class="arrow">↓</div>
+                        <div class="node" id="node-output">Output Node<br><small>Generate Response</small></div>
+                        
+                        <!-- Escalation Branch -->
+                        <div class="escalation-branch">
+                            <div class="arrow dashed vertical">...</div>
+                            <div class="node hitl" id="node-hitl">HITL Escalation<br><small>(Human Review)</small></div>
+                        </div>
+                    </div>
+                    
+                    <div class="hitl-action-box" id="hitlPanel">
+                        <h4>⚠️ Intercepted by LangGraph</h4>
+                        <p>System flagged intent limits. Needs manual override.</p>
+                        <input type="text" id="hitlResponse" placeholder="Type agent response...">
+                        <button id="resolveHitlBtn">Inject & Resume Run</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
